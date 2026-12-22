@@ -25,11 +25,11 @@ function Install-ThinkLock {
   function Get-PythonCmd {
     if (Get-Command py -ErrorAction SilentlyContinue) {
       & py -3 -c "import sys; sys.exit(0 if sys.version_info >= (3,8) else 1)" *> $null
-      if ($LASTEXITCODE -eq 0) { return @("py", "-3") }
+      if ($LASTEXITCODE -eq 0) { return @{ Exe = "py"; Prefix = @("-3") } }
     }
     if (Get-Command python -ErrorAction SilentlyContinue) {
       & python -c "import sys; sys.exit(0 if sys.version_info >= (3,8) else 1)" *> $null
-      if ($LASTEXITCODE -eq 0) { return @("python") }
+      if ($LASTEXITCODE -eq 0) { return @{ Exe = "python"; Prefix = @() } }
     }
     return $null
   }
@@ -53,8 +53,8 @@ function Install-ThinkLock {
       throw "Python 3.8+ is required. Install it from https://www.python.org/downloads/ and re-run."
     }
   }
-  $PyExe = $Py[0]
-  $PyPrefix = if ($Py.Length -gt 1) { $Py[1..($Py.Length - 1)] } else { @() }
+  $PyExe = $Py.Exe
+  $PyPrefix = $Py.Prefix
 
   # 2. Locate local repo or fetch from GitHub
   $Root = $null

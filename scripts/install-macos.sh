@@ -25,7 +25,7 @@ Usage: install-macos.sh [options]
 EOF
 }
 
-log() { printf '[thinklock] %s\n' "$*"; }
+log() { printf '[thinklock] %s\n' "$*" >&2; }
 warn() { printf '[thinklock] note: %s\n' "$*" >&2; }
 
 python_ok() {
@@ -62,7 +62,7 @@ fetch_source() {
     else
       rm -rf "$SRC_DIR"
       log "Cloning $REPO_URL"
-      git clone --depth 1 --branch "$REF" "$REPO_URL" "$SRC_DIR"
+      git clone --depth 1 --branch "$REF" "$REPO_URL" "$SRC_DIR" >&2
     fi
     echo "$SRC_DIR"
     return 0
@@ -183,7 +183,7 @@ main() {
 
   if [[ "$DO_RUN" -eq 1 ]]; then
     log "Starting ThinkLock"
-    nohup python3 "$DATA_DIR/thinklock.py" >/dev/null 2>&1 &
+    nohup python3 "$DATA_DIR/thinklock.py" </dev/null >/dev/null 2>&1 &
     disown >/dev/null 2>&1 || true
   fi
 
