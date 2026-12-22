@@ -1,0 +1,14 @@
+node_modules/
+dist/
+__pycache__/
+*.py[cod]
+*.tmp
+.DS_Store
+Thumbs.db
+profile/
+qt-profile/
+schedule.json
+dismiss.json
+wake-status.json
+wake.pid
+window.json

@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="s" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FBB931"/>
+      <stop offset=".5" stop-color="#F88F22"/>
+      <stop offset="1" stop-color="#EA6113"/>
+    </linearGradient>
+  </defs>
+  <!-- feet -->
+  <g stroke="#B9480A" stroke-width="10" stroke-linecap="round">
+    <path d="M38 107 29 119"/>
+    <path d="M90 107 99 119"/>
+  </g>
+  <!-- bells and hammer -->
+  <g fill="url(#s)" stroke="#B9480A" stroke-width="3" stroke-linejoin="round">
+    <path d="M8 45C2 30 9 15 24 11c12-3 23 2 28 9z"/>
+    <path d="M120 45c6-15-1-30-16-34-12-3-23 2-28 9z"/>
+  </g>
+  <path d="M64 24V11" stroke="#B9480A" stroke-width="7" stroke-linecap="round"/>
+  <circle cx="64" cy="10" r="7" fill="#B9480A"/>
+  <!-- body and face -->
+  <circle cx="64" cy="69" r="49" fill="url(#s)" stroke="#B9480A" stroke-width="3"/>
+  <circle cx="64" cy="69" r="36" fill="#FFF3D9"/>
+  <g stroke="#0F4A47" stroke-width="4" stroke-linecap="round">
+    <path d="M64 38v5"/><path d="M95 69h-5"/><path d="M64 100v-5"/><path d="M33 69h5"/>
+  </g>
+  <!-- hands -->
+  <path d="M64 69 48 58" stroke="#0F4A47" stroke-width="8" stroke-linecap="round"/>
+  <path d="M64 69 81 52" stroke="#0F4A47" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="64" cy="69" r="6" fill="#EA6113" stroke="#0F4A47" stroke-width="3"/>
+</svg>
